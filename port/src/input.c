@@ -56,7 +56,7 @@ static SDL_GameController *pads[INPUT_MAX_CONTROLLERS];
 	.deviceIndex = -1, \
 	.cancelCButtons = 0, \
 	.gyroEnabled = 1, \
-	.gyroAxisMode = GYRO_YAW, \
+	.gyroSpaceMode = GYRO_YAW, \
 	.gyroAimMode = GYRO_AIM_CROSSHAIR, \
 	.gyroModifier = GYRO_ALWAYS_ON, \
 	.gyroAdvanced = 0, \
@@ -86,7 +86,7 @@ static struct controllercfg {
 	s32 deviceIndex;
 	s32 cancelCButtons;
 	s32 gyroEnabled;
-	s32 gyroAxisMode;
+	s32 gyroSpaceMode;
 	s32 gyroAimMode;
 	s32 gyroModifier;
 	s32 gyroAdvanced;
@@ -1479,12 +1479,12 @@ void inputGyroSetAdvanced(s32 cidx, s32 advanced)
 
 s32 inputGyroGetAxisMode(s32 cidx)
 {
-    return padsCfg[cidx].gyroAxisMode;
+    return padsCfg[cidx].gyroSpaceMode;
 }
 
 void inputGyroSetAxisMode(s32 cidx, s32 mode)
 {
-    padsCfg[cidx].gyroAxisMode = mode;
+    padsCfg[cidx].gyroSpaceMode = mode;
 }
 
 s32 inputGetGyroAimMode(s32 cidx)
@@ -1892,7 +1892,7 @@ PD_CONSTRUCTOR static void inputConfigInit(void)
 		configRegisterInt(strFmt("%s.GyroAdvanced", secname), &padsCfg[c].gyroAdvanced, 0, 1);
 		configRegisterInt(strFmt("%s.GyroAimMode", secname), &padsCfg[c].gyroAimMode, GYRO_AIM_CAMERA, GYRO_AIM_BOTH);
 		configRegisterInt(strFmt("%s.GyroModifier", secname), &padsCfg[c].gyroModifier, GYRO_ALWAYS_ON, GYRO_DISABLE_HELD);
-		configRegisterInt(strFmt("%s.GyroAxisMode", secname), &padsCfg[c].gyroAxisMode, GYRO_YAW, GYRO_WORLD);
+		configRegisterInt(strFmt("%s.GyroSpaceMode", secname), &padsCfg[c].gyroSpaceMode, GYRO_YAW, GYRO_WORLD);
 		configRegisterInt(strFmt("%s.GyroAutoCalibration", secname), &padsCfg[c].gyroAutoCalibration, GYRO_AUTOCALIBRATION_OFF, GYRO_AUTOCALIBRATION_ALWAYS);
 		configRegisterFloat(strFmt("%s.GyroSpeedX", secname), &padsCfg[c].gyroSpeedX, -30.f, 30.f);
 		configRegisterFloat(strFmt("%s.GyroSpeedY", secname), &padsCfg[c].gyroSpeedY, -30.f, 30.f);

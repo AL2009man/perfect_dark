@@ -645,14 +645,14 @@ static MenuItemHandlerResult menuhandlerGyroModifier(s32 operation, struct menui
 	return 0;
 }
 
-static MenuItemHandlerResult menuhandlerGyroAxisMode(s32 operation, struct menuitem* item, union handlerdata* data)
+static MenuItemHandlerResult menuhandlerGyroSpaceMode(s32 operation, struct menuitem* item, union handlerdata* data)
 {
     static const char* opts[] = {
         "Yaw",
         "Roll",
-        "Local Space",
-        "Player Space",
-        "World Space"
+        "Local",
+        "Player",
+        "World"
     };
 
     switch (operation) {
@@ -1042,9 +1042,9 @@ struct menuitem g_ExtendedGyroMenuItems[] = {
 		MENUITEMTYPE_DROPDOWN,
 		0,
 		MENUITEMFLAG_LITERAL_TEXT,
-		(uintptr_t)"Turning Axis Orientation",
+		(uintptr_t)"Gyro Space",
 		0,
-		menuhandlerGyroAxisMode,
+		menuhandlerGyroSpaceMode,
 	},
 	{
 		MENUITEMTYPE_DROPDOWN,

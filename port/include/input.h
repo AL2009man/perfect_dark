@@ -128,7 +128,7 @@ enum gyroactivation {
 	GYRO_DISABLE_HELD = 3   // Gyro is disabled while a button is held down
 };
 
-enum gyroaxismode {
+enum gyrospacemode {
 	GYRO_YAW = 0,           // Gyro controls yaw axis (turn)
 	GYRO_ROLL = 1,          // Gyro controls roll axis (lean)
 	GYRO_LOCAL = 2,         // Gyro controls local space orientation
