@@ -2376,7 +2376,6 @@ void bmoveProcessInput(bool allowc1x, bool allowc1y, bool allowc1buttons, bool i
         if (movedata.gyrolookdx != 0.0f || movedata.gyrolookdy != 0.0f) {
             bmoveApplyCrosshairAimingMovement(PLAYER_EXTCFG().gyroaimspeedx, PLAYER_EXTCFG().gyroaimspeedy, 
                                         movedata.gyrolookdx, movedata.gyrolookdy);
-            return;
         }
     }
 			// Mouse input is active, apply mouse movement
