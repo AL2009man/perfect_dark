@@ -862,6 +862,9 @@ s32 inputInit(void)
 		}
 	}
 
+	// Explicitly stop text input to prevent key events being swallowed on certain Wayland systems
+	inputStopTextInput();
+
 	return connectedMask;
 }
 
